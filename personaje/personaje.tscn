@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6xj7qvcjh0a4"]
+
+[ext_resource type="Texture2D" uid="uid://ilj47pkjlj0p" path="res://pixil-frame-0 (6).png" id="1_bhqq8"]
+[ext_resource type="Script" uid="uid://b1264g5s5xdd2" path="res://personaje/personaje.gd" id="1_diry1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vohf"]
+radius = 25.0
+height = 96.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+position = Vector2(125, 87)
+script = ExtResource("1_diry1")
+gravity = 500
+jump_speed = 250
+speed = 150
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-20.7031, -13.2813)
+scale = Vector2(0.502969, 0.487188)
+texture = ExtResource("1_bhqq8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-23, -14)
+shape = SubResource("CapsuleShape2D_1vohf")

@@ -1,0 +1,89 @@
+[gd_scene load_steps=9 format=3 uid="uid://bcatotmmqe5vq"]
+
+[ext_resource type="PackedScene" uid="uid://blqif1wyfjr41" path="res://Piso/Floor.tscn" id="1_5ppdk"]
+[ext_resource type="Texture2D" uid="uid://clxjepyta0rvw" path="res://ChatGPT Image 28 ago 2025, 08_58_41 p.m..png" id="1_a0nbf"]
+[ext_resource type="PackedScene" uid="uid://cra1wyntir3hh" path="res://Piso/Suelo.tscn" id="2_pshsl"]
+[ext_resource type="PackedScene" uid="uid://cetycfkyg4gvr" path="res://Cosas/barril.tscn" id="3_5ppdk"]
+[ext_resource type="PackedScene" uid="uid://c6xj7qvcjh0a4" path="res://personaje/personaje.tscn" id="4_pshsl"]
+[ext_resource type="Script" uid="uid://cc1roxqw0gomq" path="res://personaje/camera_follow.gd" id="5_a4oe2"]
+[ext_resource type="PackedScene" uid="uid://lhwlh8v8547c" path="res://Cosas/lava.tscn" id="6_b1ies"]
+[ext_resource type="PackedScene" uid="uid://cj3wduvbyw6ni" path="res://personaje/boss.tscn" id="7_lhxj8"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="ChatGptImage28Ago2025,085841P_m_" type="Sprite2D" parent="."]
+light_mask = 0
+position = Vector2(691.5, -476.625)
+scale = Vector2(1.93848, 2.65503)
+texture = ExtResource("1_a0nbf")
+
+[node name="StaticBody2D6" parent="." instance=ExtResource("2_pshsl")]
+position = Vector2(993, -212)
+rotation = -0.0698132
+
+[node name="StaticBody2D7" parent="." instance=ExtResource("2_pshsl")]
+position = Vector2(496, -177)
+rotation = -0.0698132
+
+[node name="StaticBody2D4" parent="." instance=ExtResource("2_pshsl")]
+position = Vector2(604, 32)
+rotation = 0.0698132
+
+[node name="StaticBody2D5" parent="." instance=ExtResource("2_pshsl")]
+position = Vector2(141, -0.999996)
+rotation = 0.0698132
+
+[node name="cesped" parent="." instance=ExtResource("1_5ppdk")]
+position = Vector2(678, 591)
+rotation = -0.0698132
+
+[node name="StaticBody2D2" parent="." instance=ExtResource("2_pshsl")]
+position = Vector2(755, 417)
+rotation = 0.0698132
+
+[node name="StaticBody2D3" parent="." instance=ExtResource("2_pshsl")]
+position = Vector2(257, 382)
+rotation = 0.0698132
+
+[node name="Node2D" type="Node2D" parent="."]
+rotation = 0.0349066
+
+[node name="StaticBody2D4" parent="Node2D" instance=ExtResource("2_pshsl")]
+position = Vector2(1047.35, 163.548)
+rotation = -0.10472
+
+[node name="StaticBody2D5" parent="Node2D" instance=ExtResource("2_pshsl")]
+position = Vector2(550.891, 216.505)
+rotation = -0.10472
+
+[node name="RigidBody2D" parent="." instance=ExtResource("3_5ppdk")]
+position = Vector2(448, 39)
+
+[node name="RigidBody2D2" parent="." instance=ExtResource("3_5ppdk")]
+position = Vector2(1145, 150)
+
+[node name="RigidBody2D3" parent="." instance=ExtResource("3_5ppdk")]
+position = Vector2(416, 209)
+
+[node name="RigidBody2D4" parent="." instance=ExtResource("3_5ppdk")]
+position = Vector2(446, 346)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("4_pshsl")]
+position = Vector2(162, 580)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" node_paths=PackedStringArray("object_to_follow")]
+position = Vector2(-5, -3)
+limit_left = -60
+limit_top = -500
+limit_right = 1500
+limit_bottom = 700
+script = ExtResource("5_a4oe2")
+object_to_follow = NodePath("..")
+
+[node name="StaticBody2D" parent="." instance=ExtResource("6_b1ies")]
+position = Vector2(250, -404)
+rotation = 0.0698132
+
+[node name="Boss" parent="." instance=ExtResource("7_lhxj8")]
+position = Vector2(263, -418)
+rotation = 0.0698132

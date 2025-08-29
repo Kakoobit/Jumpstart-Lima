@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://lhwlh8v8547c"]
+
+[ext_resource type="Texture2D" uid="uid://rk3viciivjuo" path="res://Recursos/pixil-frame-0 (9).png" id="1_34hvj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gil3p"]
+size = Vector2(528.5, 22.5)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="Pixil-frame-0(9)" type="Sprite2D" parent="."]
+position = Vector2(-104.5, -0.749992)
+scale = Vector2(0.793333, 0.746667)
+texture = ExtResource("1_34hvj")
+
+[node name="Pixil-frame-0(9)2" type="Sprite2D" parent="."]
+position = Vector2(157, -1)
+scale = Vector2(0.968333, 0.750833)
+texture = ExtResource("1_34hvj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(40.75, 45.75)
+shape = SubResource("RectangleShape2D_gil3p")
